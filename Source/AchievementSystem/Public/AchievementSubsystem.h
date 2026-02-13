@@ -8,6 +8,7 @@
 #include "AchievementSubsystem.generated.h"
 
 
+class UAchievementRecord;
 
 UCLASS()
 class ACHIEVEMENTSYSTEM_API UAchievementSubsystem : public UGameInstanceSubsystem
@@ -15,7 +16,7 @@ class ACHIEVEMENTSYSTEM_API UAchievementSubsystem : public UGameInstanceSubsyste
 	GENERATED_BODY()
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TArray<UAchievementInfo*> AllAchievements;
+	TArray<UAchievementRecord*> AchievementsRecords;
 	
 	UAchievementSubsystem();
 	

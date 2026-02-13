@@ -22,7 +22,7 @@ class ACHIEVEMENTSYSTEM_API UAchievementInfo : public UPrimaryDataAsset
 	
 public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
-	FName ID;
+	int32 ID;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
 	FName DisplayName;
