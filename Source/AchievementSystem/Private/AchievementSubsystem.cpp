@@ -32,12 +32,20 @@ void UAchievementSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		}
 	}
 	
-	UE_LOG(LogTemp, Warning, TEXT("Achievement Subsystem Initialized with achievements count: %d"), AchievementsRecords.Num());
+	bEnableLogs = AchievementSettings->bEnableLogs;
+	bAllowHiddenAchievements = AchievementSettings->bEnableHiddenAchievements;
 	
-	for (UAchievementRecord* Record : AchievementsRecords)
+	if (bEnableLogs)
 	{
-		UE_LOG(LogTemp, Log, TEXT("Record created. Its target progress: %d"), Record->GetTargetProgress());
+		UE_LOG(LogTemp, Warning, TEXT("Achievement Subsystem Initialized with achievements count: %d"), AchievementsRecords.Num());
+		
+		for (UAchievementRecord* Record : AchievementsRecords)
+		{
+			UE_LOG(LogTemp, Log, TEXT("Record created. Its target progress: %d"), Record->GetTargetProgress());
+		}
 	}
+	
+	
 }
 
 void UAchievementSubsystem::AddProgress(int32 ID, int32 Amount)
@@ -70,12 +78,19 @@ void UAchievementSubsystem::AddProgress(int32 ID, int32 Amount)
 	
 	if (!AchievementInfo.IsValid())
 	{
-		UE_LOG(LogTemp, Error, TEXT("Achievement info with ID %d not found"), ID);
+		if (bEnableLogs)
+		{
+			UE_LOG(LogTemp, Error, TEXT("Achievement info with ID %d not found"), ID);
+		}
 	}
 	
 	bool bIsUnlocked = IsUnlocked(ID);
 	
-	UE_LOG(LogTemp, Log, TEXT("Is unlocked with ID %d - %d") , ID, bIsUnlocked);
+	if (bEnableLogs)
+	{
+		UE_LOG(LogTemp, Log, TEXT("Is unlocked with ID %d - %d") , ID, bIsUnlocked);
+	}
+	
 	if (IsUnlocked(ID))
 	{
 		OnAchievementUnlocked.Broadcast(AchievementInfo);	
@@ -106,3 +121,4 @@ bool UAchievementSubsystem::IsUnlocked(int32 ID)
 	
 	return AchievementsRecords[ID]->bIsUnlocked;
 }
+

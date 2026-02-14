@@ -16,4 +16,10 @@ class ACHIEVEMENTSYSTEM_API UAchievementSubsystemSettings : public UDeveloperSet
 public:
 	UPROPERTY(Config, EditDefaultsOnly, BlueprintReadOnly)
 	TArray<TSoftObjectPtr<UAchievementInfo>> ExistingAchievements;
+	
+	UPROPERTY(Config, EditDefaultsOnly, BlueprintReadOnly)
+	bool bEnableLogs;
+	
+	UPROPERTY(Config, EditDefaultsOnly, BlueprintReadOnly)
+	bool bEnableHiddenAchievements;
 };
