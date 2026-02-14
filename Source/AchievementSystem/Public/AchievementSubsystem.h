@@ -42,5 +42,5 @@ private:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	
 	bool bEnableLogs = true;
-	bool bAllowHiddenAchievements;
+	bool bEnableHiddenAchievements;
 };

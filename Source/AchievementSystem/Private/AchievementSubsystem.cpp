@@ -33,7 +33,7 @@ void UAchievementSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	}
 	
 	bEnableLogs = AchievementSettings->bEnableLogs;
-	bAllowHiddenAchievements = AchievementSettings->bEnableHiddenAchievements;
+	bEnableHiddenAchievements = AchievementSettings->bEnableHiddenAchievements;
 	
 	if (bEnableLogs)
 	{
@@ -95,7 +95,7 @@ void UAchievementSubsystem::AddProgress(int32 ID, int32 Amount)
 	{
 		OnAchievementUnlocked.Broadcast(AchievementInfo);	
 	}
-	else
+	else if (!(AchievementInfo->bIsHidden && bEnableHiddenAchievements))
 	{
 		int32 CurrentProgress = AchievementsRecords[ID]->GetCurrentProgress();
 		OnAchievementProgressUpdated.Broadcast(AchievementInfo, CurrentProgress);
@@ -109,16 +109,6 @@ void UAchievementSubsystem::UnlockAchievement(int32 ID)
 
 bool UAchievementSubsystem::IsUnlocked(int32 ID)
 {
-	if (ID < 0 || ID >= AchievementsRecords.Num())
-	{
-		return false;
-	}
-	
-	if (AchievementsRecords[ID] == nullptr)
-	{
-		return false;
-	}
-	
 	return AchievementsRecords[ID]->bIsUnlocked;
 }
 

@@ -38,4 +38,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
 	EAchievementType Type;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
+	bool bIsHidden;
 };
