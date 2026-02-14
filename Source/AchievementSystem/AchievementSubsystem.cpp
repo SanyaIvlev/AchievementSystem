@@ -6,12 +6,6 @@
 #include "AchievementSubsystemSettings.h"
 #include "UAchievementRecord.h"
 
-UAchievementSubsystem::UAchievementSubsystem()
-{
-	
-	
-}
-
 void UAchievementSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	const UAchievementSubsystemSettings* AchievementSettings = GetDefault<UAchievementSubsystemSettings>();
@@ -38,11 +32,6 @@ void UAchievementSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	if (bEnableLogs)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Achievement Subsystem Initialized with achievements count: %d"), AchievementsRecords.Num());
-		
-		for (UAchievementRecord* Record : AchievementsRecords)
-		{
-			UE_LOG(LogTemp, Log, TEXT("Record created. Its target progress: %d"), Record->GetTargetProgress());
-		}
 	}
 	
 	

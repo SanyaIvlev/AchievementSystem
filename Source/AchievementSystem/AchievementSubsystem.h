@@ -27,8 +27,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TArray<UAchievementRecord*> AchievementsRecords;
 	
-	UAchievementSubsystem();
-	
 	UFUNCTION(BlueprintCallable)
 	void AddProgress(int32 ID, int32 Amount);
 	

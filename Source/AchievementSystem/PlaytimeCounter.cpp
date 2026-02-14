@@ -50,7 +50,6 @@ void APlaytimeCounter::UpdateAchievements()
 		}
 		
 		AchievementSubsystem->AddProgress(AchievementInfo->ID, 1);
-		break;
 	}
 }
 
