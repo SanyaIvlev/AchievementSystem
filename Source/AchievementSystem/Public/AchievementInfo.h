@@ -31,7 +31,7 @@ public:
 	FText Description;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
-	UTexture2D* Icon;
+	TSoftObjectPtr<UTexture2D> Icon;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "AchievementInfo")
 	int32 TargetValue;
