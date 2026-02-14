@@ -19,10 +19,12 @@ public class AchievementSystem : ModuleRules
 			"GameplayStateTreeModule",
 			"UMG",
 			"Slate",
-			"DeveloperSettings"
+			"DeveloperSettings",
+			"EditorSubsystem"
 		});
 
-		PrivateDependencyModuleNames.AddRange(new string[] { });
+		PrivateDependencyModuleNames.AddRange(new string[] {
+			"UnrealEd" });
 
 		PublicIncludePaths.AddRange(new string[] {
 			"AchievementSystem",

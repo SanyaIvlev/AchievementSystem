@@ -28,6 +28,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void AddProgress(int32 ProgressAdded);
 	
+	UFUNCTION(BlueprintCallable)
+	void ResetProgress();
+	
 private:
 	UPROPERTY(VisibleAnywhere)
 	int32 TargetProgress;

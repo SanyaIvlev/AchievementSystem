@@ -95,7 +95,7 @@ void UAchievementSubsystem::AddProgress(int32 ID, int32 Amount)
 	{
 		OnAchievementUnlocked.Broadcast(AchievementInfo);	
 	}
-	else if (!(AchievementInfo->bIsHidden && bEnableHiddenAchievements))
+	else if (!(AchievementInfo->Type == EAchievementType::Hidden && bEnableHiddenAchievements))
 	{
 		int32 CurrentProgress = AchievementsRecords[ID]->GetCurrentProgress();
 		OnAchievementProgressUpdated.Broadcast(AchievementInfo, CurrentProgress);
@@ -104,7 +104,10 @@ void UAchievementSubsystem::AddProgress(int32 ID, int32 Amount)
 
 void UAchievementSubsystem::UnlockAchievement(int32 ID)
 {
-	//
+	UAchievementRecord* Record = AchievementsRecords[ID];
+	
+	Record->bIsUnlocked = true;
+	AddProgress(ID, Record->GetTargetProgress());
 }
 
 bool UAchievementSubsystem::IsUnlocked(int32 ID)

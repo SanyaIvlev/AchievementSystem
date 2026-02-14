@@ -29,3 +29,9 @@ void UAchievementRecord::AddProgress(int32 ProgressAdded)
 		bIsUnlocked = true;
 	}
 }
+
+void UAchievementRecord::ResetProgress()
+{
+	ProgressCount = 0;
+	bIsUnlocked = false;
+}
