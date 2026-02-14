@@ -33,6 +33,12 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite) 
 	UImage* Icon;
 	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UWidgetAnimation* ProgressAnimation;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	UWidgetAnimation* UnlockAnimation;
+	
 private:
 	UPROPERTY()
 	UAchievementSubsystem* AchievementSubsystem;

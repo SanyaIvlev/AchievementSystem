@@ -29,6 +29,9 @@ void UAchievementDisplay::ShowUnlockedAchievement(TSoftObjectPtr<UAchievementInf
 	TargetProgressText->SetText(FText::AsNumber(AchievementInfo->TargetValue));
 	
 	Icon->SetBrushFromSoftTexture(AchievementInfo->Icon);
+	
+	StopAllAnimations();
+	PlayAnimation(UnlockAnimation);
 }
 
 void UAchievementDisplay::ShowProgress(TSoftObjectPtr<UAchievementInfo> AchievementInfo, int32 CurrentProgress)
@@ -51,6 +54,9 @@ void UAchievementDisplay::ShowProgress(TSoftObjectPtr<UAchievementInfo> Achievem
 	TargetProgressText->SetText(FText::AsNumber(TargetValue));
 	
 	Icon->SetBrushFromSoftTexture(AchievementInfo->Icon);
+	
+	StopAllAnimations();
+	PlayAnimation(ProgressAnimation);
 }
 
 void UAchievementDisplay::NativeDestruct()
