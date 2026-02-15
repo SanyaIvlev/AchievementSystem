@@ -38,6 +38,12 @@ void UEditorAchievementSubsystem::DisplayProgress(int ID) const
 {
 	UAchievementSubsystem* AchievementSubsystem = GetAchievementSubsystem();
 	
+	if (ID < 0 || ID >= AchievementSubsystem->AchievementsRecords.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("While display progress, Achievement with ID %d not found"), ID);
+		return;
+	}
+	
 	UAchievementRecord* Record = AchievementSubsystem->AchievementsRecords[ID];
 
 	int CurrentProgress = Record->GetCurrentProgress();
@@ -49,6 +55,12 @@ void UEditorAchievementSubsystem::DisplayProgress(int ID) const
 void UEditorAchievementSubsystem::ForceUnlockAchievement(int ID) const
 {
 	UAchievementSubsystem* AchievementSubsystem = GetAchievementSubsystem();
+	
+	if (ID < 0 || ID >= AchievementSubsystem->AchievementsRecords.Num())
+	{
+		UE_LOG(LogTemp, Warning, TEXT("While trying to unlock achievement, Achievement with ID %d not found"), ID);
+		return;
+	}
 	
 	AchievementSubsystem->UnlockAchievement(ID);
 }
@@ -65,7 +77,7 @@ void UEditorAchievementSubsystem::ResetAllAchievements() const
 
 bool UEditorAchievementSubsystem::ShouldCreateSubsystem(UObject* Outer) const
 {
-	return !GIsPlayInEditorWorld;
+	return GIsEditor;
 }
 
 #endif
