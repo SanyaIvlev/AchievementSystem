@@ -40,7 +40,9 @@ public class AchievementSystem : ModuleRules
 			"AchievementSystem/Variant_SideScrolling/AI",
 			"AchievementSystem/Variant_SideScrolling/Gameplay",
 			"AchievementSystem/Variant_SideScrolling/Interfaces",
-			"AchievementSystem/Variant_SideScrolling/UI"
+			"AchievementSystem/Variant_SideScrolling/UI",
+			System.IO.Path.Combine(ModuleDirectory, "../AchievementSystem"),
+			System.IO.Path.Combine(ModuleDirectory, "../AchievementSystem/SubSystemWork"),
 		});
 
 		// Uncomment if you are using Slate UI
